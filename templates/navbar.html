@@ -1,0 +1,101 @@
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+    .dropdown-menu {
+        transition: opacity .2s ease, visibility .2s ease;
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .group:hover .dropdown-menu,
+    .dropdown-menu:hover {
+        opacity: 1;
+        visibility: visible;
+    }
+</style>
+
+<nav class="bg-emerald-900 text-white shadow">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between h-16 items-center">
+
+            <!-- Brand -->
+            <a href="/" class="text-xl font-semibold tracking-wide">
+                DiaStagePredict
+                <span class="text-emerald-300">| Diabetes Risk Predictor</span>
+            </a>
+
+            <!-- Mobile toggle -->
+            <button id="menu-btn" class="md:hidden p-2 rounded hover:bg-emerald-800 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+
+            <!-- Desktop menu -->
+            <ul id="menu" class="hidden md:flex space-x-6 items-center font-medium">
+
+                <li><a href="/" class="hover:text-emerald-300">Home</a></li>
+
+                <li><a href="/about" class="hover:text-emerald-300">About</a></li>
+
+                <!-- Dropdown -->
+                <li class="relative group">
+                    <button class="hover:text-emerald-300 flex items-center">
+                        Machine Learning
+                        <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <ul class="dropdown-menu absolute bg-emerald-800 rounded shadow-lg py-2 w-40 mt-2">
+                        <li><a href="/model" class="block px-4 py-2 hover:bg-emerald-700">Models</a></li>
+                        <li><a href="/result" class="block px-4 py-2 hover:bg-emerald-700">Result</a></li>
+                    </ul>
+                </li>
+
+                {% if session.get('logged') %}
+                <li><a href="/predict" class="hover:text-emerald-300">Predict</a></li>
+                <li><a href="/logout" class="hover:text-emerald-300">Logout</a></li>
+                {% else %}
+                <li><a href="/login" class="hover:text-emerald-300">Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-emerald-800">
+        <ul class="px-4 py-3 space-y-2">
+
+            <li><a href="/" class="block hover:text-emerald-300">Home</a></li>
+
+            <li><a href="/about" class="block hover:text-emerald-300">About</a></li>
+
+            <li>
+                <details class="text-white">
+                    <summary class="cursor-pointer">Machine Learning</summary>
+                    <ul class="ml-4 mt-2 space-y-1">
+                        <li><a href="/model" class="block hover:text-emerald-300">Models</a></li>
+                        <li><a href="/result" class="block hover:text-emerald-300">Result</a></li>
+                    </ul>
+                </details>
+            </li>
+
+            {% if session.get('logged') %}
+            <li><a href="/predict" class="block hover:text-emerald-300">Predict</a></li>
+            <li><a href="/logout" class="block hover:text-emerald-300">Logout</a></li>
+            {% else %}
+            <li><a href="/login" class="block hover:text-emerald-300">Login</a></li>
+            {% endif %}
+        </ul>
+    </div>
+</nav>
+
+<script>
+    const btn = document.getElementById("menu-btn");
+    const mobile = document.getElementById("mobile-menu");
+
+    btn.addEventListener("click", () => {
+        mobile.classList.toggle("hidden");
+    });
+</script>

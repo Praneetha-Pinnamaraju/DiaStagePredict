@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DiaStagePredict | Diabetes Risk Predictor</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+
+    {% include 'navbar.html' %}
+
+    <!-- HERO SECTION -->
+    <section class="bg-gradient-to-r from-emerald-900 to-emerald-700 text-white">
+        <div class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-10 items-center">
+
+            <!-- Left -->
+            <div>
+                <h1 class="text-4xl md:text-5xl font-bold leading-tight">
+                    Predict Diabetes Risk with AI — Stay Ahead of Your Health
+                </h1>
+
+                <p class="mt-4 text-emerald-200 text-lg">
+                    DiaStagePredict analyzes health indicators using machine learning to help estimate your risk of
+                    developing diabetes
+                    — so you can take informed preventive action.
+                </p>
+
+                <div class="mt-8">
+                    {% if session.get('logged') %}
+                    <a href="/predict"
+                        class="inline-block bg-white text-emerald-900 font-semibold px-6 py-3 rounded-lg shadow hover:bg-emerald-200 transition">
+                        Start Prediction
+                    </a>
+                    {% else %}
+                    <a href="/login"
+                        class="inline-block bg-white text-emerald-900 font-semibold px-6 py-3 rounded-lg shadow hover:bg-emerald-200 transition">
+                        Login to Begin
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Right -->
+            <div class="flex justify-center">
+                <img src="{{ url_for('static', filename='images/bg/bg (1).jpg') }}" alt="Diabetes AI Prediction"
+                    class="rounded-2xl shadow-lg max-h-96 object-cover">
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- QUICK VALUE SECTION -->
+    <section class="max-w-7xl mx-auto px-6 mt-12">
+        <div class="bg-white shadow rounded-2xl p-8 text-center">
+            <h2 class="text-2xl md:text-3xl font-bold text-emerald-900">
+                Early Awareness — Better Health Decisions
+            </h2>
+
+            <p class="mt-3 text-gray-600">
+                Diabetes often develops silently. DiaStagePredict provides AI-assisted insights to help you recognize
+                risk
+                patterns
+                early and consult healthcare guidance when needed.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="max-w-7xl mx-auto px-6 mt-14 mb-12">
+        <div class="grid md:grid-cols-3 gap-6">
+
+            <div class="bg-emerald-50 p-6 rounded-xl shadow hover:shadow-lg transition">
+                <h3 class="text-xl font-semibold text-emerald-900">AI-Driven Insights</h3>
+                <p class="mt-2 text-gray-700">
+                    Machine learning models identify risk trends based on lifestyle and health metrics.
+                </p>
+            </div>
+
+            <div class="bg-emerald-50 p-6 rounded-xl shadow hover:shadow-lg transition">
+                <h3 class="text-xl font-semibold text-emerald-900">Simple & Accessible</h3>
+                <p class="mt-2 text-gray-700">
+                    A clean and easy-to-use interface created for everyone — not just experts.
+                </p>
+            </div>
+
+            <div class="bg-emerald-50 p-6 rounded-xl shadow hover:shadow-lg transition">
+                <h3 class="text-xl font-semibold text-emerald-900">Privacy First</h3>
+                <p class="mt-2 text-gray-700">
+                    Your data is handled responsibly with respect and confidentiality.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="max-w-7xl mx-auto px-6 mb-20">
+        <div class="bg-white shadow rounded-2xl p-10">
+
+            <h2 class="text-3xl font-bold text-center text-emerald-900">
+                How DiaStagePredict Works
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8 mt-10">
+
+                <div class="text-center">
+                    <div
+                        class="bg-emerald-100 text-emerald-900 w-12 h-12 mx-auto rounded-full flex items-center justify-center font-bold text-lg">
+                        1
+                    </div>
+                    <h4 class="mt-4 font-semibold text-lg">Enter Health Details</h4>
+                    <p class="text-gray-600 mt-2">
+                        Provide basic health and lifestyle information through the form.
+                    </p>
+                </div>
+
+                <div class="text-center">
+                    <div
+                        class="bg-emerald-100 text-emerald-900 w-12 h-12 mx-auto rounded-full flex items-center justify-center font-bold text-lg">
+                        2
+                    </div>
+                    <h4 class="mt-4 font-semibold text-lg">AI Analyzes Risk</h4>
+                    <p class="text-gray-600 mt-2">
+                        Machine learning models process your data securely.
+                    </p>
+                </div>
+
+                <div class="text-center">
+                    <div
+                        class="bg-emerald-100 text-emerald-900 w-12 h-12 mx-auto rounded-full flex items-center justify-center font-bold text-lg">
+                        3
+                    </div>
+                    <h4 class="mt-4 font-semibold text-lg">Receive Your Result</h4>
+                    <p class="text-gray-600 mt-2">
+                        View your diabetes risk estimation and take proactive steps.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    {% include 'footer.html' %}
+
+</body>
+
+</html>
